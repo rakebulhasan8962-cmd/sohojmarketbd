@@ -119,3 +119,72 @@ export async function updateWhatsappNumber(number: string) {
     return { success: false, error };
   }
 }
+
+import crypto from "crypto";
+
+export async function uploadImageToCloudinary(formData: FormData) {
+  try {
+    const file = formData.get("file");
+    if (!file || !(file instanceof File)) {
+      return { success: false, error: "কোনো ছবি ফাইল পাওয়া যায়নি।" };
+    }
+
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+    const apiKey = process.env.CLOUDINARY_API_KEY;
+    const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+    if (!cloudName || !apiKey || !apiSecret) {
+      return {
+        success: false,
+        error: "Cloudinary এনভায়রনমেন্ট ভেরিয়েবল (.env) কনফিগার করা নেই।",
+      };
+    }
+
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const base64Data = `data:${file.type || "image/jpeg"};base64,${buffer.toString("base64")}`;
+
+    const timestamp = Math.floor(Date.now() / 1000);
+    const folder = "sohojmarket";
+    const signatureBase = `folder=${folder}×tamp=${timestamp}${apiSecret}`;
+    const signature = crypto
+      .createHash("sha1")
+      .update(signatureBase)
+      .digest("hex");
+
+    const uploadPayload = new FormData();
+    uploadPayload.append("file", base64Data);
+    uploadPayload.append("api_key", apiKey);
+    uploadPayload.append("timestamp", String(timestamp));
+    uploadPayload.append("signature", signature);
+    uploadPayload.append("folder", folder);
+
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+      {
+        method: "POST",
+        body: uploadPayload,
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.secure_url) {
+      return {
+        success: false,
+        error: data?.error?.message || "Cloudinary-তে ছবি আপলোড ব্যর্থ হয়েছে।",
+      };
+    }
+
+    return {
+      success: true,
+      url: data.secure_url as string,
+    };
+  } catch (error: any) {
+    console.error("Cloudinary upload error:", error);
+    return {
+      success: false,
+      error: error?.message || "ছবি আপলোড করার সময় সার্ভার ত্রুটি হয়েছে।",
+    };
+  }
+}

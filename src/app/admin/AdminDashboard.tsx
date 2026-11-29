@@ -690,20 +690,42 @@ export default function AdminDashboard({
     }));
   };
 
+ const uploadFileToCloud = async (file: File): Promise<string | null> => {
+    const fd = new FormData();
+    fd.append("file", file);
+
+    const mod = actions as Record<string, any>;
+    if (typeof mod.uploadImageToCloudinary !== "function") {
+      showToast("uploadImageToCloudinary ফাংশন পাওয়া যায়নি!", 2600);
+      return null;
+    }
+
+    const res = await mod.uploadImageToCloudinary(fd);
+    if (!res?.success || !res?.url) {
+      showToast(res?.error || "Cloudinary আপলোড ব্যর্থ হয়েছে!", 2800);
+      return null;
+    }
+
+    return res.url;
+  };
+
   const handleGalleryFileChange = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const dataUrl = await compressImageToSafeDataUrl(file);
-      setNewPhotoUrl(dataUrl);
+      showToast("Cloudinary-তে ছবি আপলোড হচ্ছে...", 2000);
+      const cloudUrl = await uploadFileToCloud(file);
+      if (!cloudUrl) return;
+
+      setNewPhotoUrl(cloudUrl);
       if (!newPhotoCaption.trim()) {
         setNewPhotoCaption(file.name.replace(/\.[^/.]+$/, ""));
       }
-      showToast("গ্যালারির ছবি সিলেক্ট হয়েছে! '+ যোগ' চাপুন", 2000);
+      showToast("Cloudinary-তে আপলোড হয়েছে! '+ যোগ' ও Save চাপুন", 2400);
     } catch {
-      showToast("ছবি প্রসেস করতে সমস্যা হয়েছে। অন্য ছবি চেষ্টা করুন।", 2500);
+      showToast("ছবি আপলোড করতে সমস্যা হয়েছে। অন্য ছবি চেষ্টা করুন।", 2500);
     } finally {
       e.target.value = "";
     }
@@ -720,11 +742,14 @@ export default function AdminDashboard({
           ? selectedElement.contentPath
           : editorImagePath;
 
-      const dataUrl = await compressImageToSafeDataUrl(file);
-      handleUpdateContent(targetPath, dataUrl);
-      showToast("ছবি আপলোড ও সেট হয়েছে! Save চাপুন", 2200);
+      showToast("Cloudinary-তে ছবি আপলোড হচ্ছে...", 2000);
+      const cloudUrl = await uploadFileToCloud(file);
+      if (!cloudUrl) return;
+
+      handleUpdateContent(targetPath, cloudUrl);
+      showToast("Cloudinary লিংক সেট হয়েছে! Save Changes চাপুন", 2400);
     } catch {
-      showToast("ছবি আপলোড করতে সমস্যা হয়েছে। অন্য ছবি চেষ্টা করুন।", 2500);
+      showToast("ছবি আপলোড করতে সমস্যা হয়েছে। অন্য ছবি চেষ্টা করুন।", 2500);
     } finally {
       e.target.value = "";
     }
