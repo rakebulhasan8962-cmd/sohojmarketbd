@@ -4818,265 +4818,252 @@ maxWidth: "100%",
                   })()}
 
                 {(() => {
-                  const wBoxSt = getElStyle("whyUsBox");
-                  const wbw = clampNum(wBoxSt.width, 60, 1150, 520);
-                  const wbh = clampNum(wBoxSt.height, 40, 900, 360);
-                  const wOrderSt = getElStyle("whyOrderBtn");
-                  const wOrderW = clampNum(wOrderSt.width, 80, 420, 175);
-                  const wOrderH = clampNum(wOrderSt.height, 36, 120, 44);
-                  const wWaSt = getElStyle("whyWaBtn");
-                  const wWaW = clampNum(wWaSt.width, 100, 460, 245);
-                  const wWaH = clampNum(wWaSt.height, 36, 120, 44);
-                  return (
-                    <div
-                      onClick={(e) =>
-                        handleSelect(e, {
-                          id: "why-box",
-                          label: "Why Us বক্স",
-                          type: "box",
-                          styleKey: "whyUsBox",
-                        })
-                      }
-                      style={getBoxCss(
-                        "whyUsBox",
-                        "rgba(0,0,0,0.18)",
-                        globalBorderRadius,
-                        isMobileSim ? 14 : globalBoxPadding,
-                        globalBoxShadow
-                      )}
-                      className={`border border-white/20 relative w-full min-w-0 ${highlightClass(
-                        "why-box"
-                      )}`}
+  const wBoxSt = getElStyle("whyUsBox");
+  const wbw = clampNum(wBoxSt.width, 60, 1150, 520);
+  const wbh = clampNum(wBoxSt.height, 40, 900, 360);
+  const wOrderSt = getElStyle("whyOrderBtn");
+  const wOrderW = clampNum(wOrderSt.width, 80, 420, 175);
+  const wOrderH = clampNum(wOrderSt.height, 36, 120, 44);
+  const wWaSt = getElStyle("whyWaBtn");
+  const wWaW = clampNum(wWaSt.width, 100, 460, 245);
+  const wWaH = clampNum(wWaSt.height, 36, 120, 44);
+  return (
+    <div
+      onClick={(e) =>
+        handleSelect(e, {
+          id: "why-box",
+          label: "Why Us বক্স",
+          type: "box",
+          styleKey: "whyUsBox",
+        })
+      }
+      style={getBoxCss(
+        "whyUsBox",
+        "rgba(0,0,0,0.18)",
+        globalBorderRadius,
+        isMobileSim ? 14 : globalBoxPadding,
+        globalBoxShadow
+      )}
+      className={`border border-white/20 relative w-full min-w-0 ${highlightClass(
+        "why-box"
+      )}`}
+    >
+      <h2
+        onClick={(e) =>
+          handleSelect(e, {
+            id: "why-title",
+            label: "Why Us শিরোনাম",
+            type: "text",
+            contentPath: "whyUs.title",
+            styleKey: "whyUsTitle",
+          })
+        }
+        style={getTextCss(
+          "whyUsTitle",
+          isMobileSim ? 19 : globalSectionTitleSize,
+          getElStyle("whyUsBox").color || "#F8F5EE"
+        )}
+        className={`font-bold mb-5 drop-shadow-sm ${highlightClass(
+          "why-title"
+        )}`}
+      >
+        {getFieldValue("whyUs.title", whyUs.title)}
+      </h2>
+
+      <div className="space-y-3.5">
+        {activeWhyUsPoints.map((point: any, i: number) => {
+          const ptTitle = getFieldValue(
+            `whyUs.points.${i}.title`,
+            point.title
+          );
+          const ptDesc = getFieldValue(
+            `whyUs.points.${i}.description`,
+            point.description
+          );
+          const ptStyleKey = `whyUsPointText-${i}`;
+          const ptCustomStyle = getElStyle(ptStyleKey);
+
+          return (
+            <div
+              key={i}
+              className="flex items-start justify-between gap-2 min-w-0"
+            >
+              <div className="flex gap-3 min-w-0 flex-1">
+                <DynamicIcon
+                  name="CheckSquare"
+                  className="w-5 h-5 flex-shrink-0 mt-1"
+                  style={{ color: ptCustomStyle.color || accentColor }}
+                />
+                <p
+                  onClick={(e) =>
+                    handleSelect(e, {
+                      id: `why-pt-${i}`,
+                      label: `Why Us পয়েন্ট #${i + 1}`,
+                      type: "text",
+                      contentPath: `whyUs.points.${i}.title`,
+                      styleKey: ptStyleKey,
+                    })
+                  }
+                  style={{
+                    ...getTextCss(
+                      ptStyleKey,
+                      isMobileSim ? 13 : 15,
+                      getElStyle("whyUsBox").color || "#FFFFFF"
+                    ),
+                    color:
+                      ptCustomStyle.color ||
+                      getElStyle("whyUsBox").color ||
+                      "#FFFFFF",
+                  }}
+                  className={`leading-relaxed font-medium flex-1 min-w-0 cursor-pointer ${highlightClass(
+                    `why-pt-${i}`
+                  )}`}
+                >
+                  {ptTitle && (
+                    <span
+                      className="font-bold"
+                      style={{ color: ptCustomStyle.color || accentColor }}
                     >
-                      <h2
-                        onClick={(e) =>
-                          handleSelect(e, {
-                            id: "why-title",
-                            label: "Why Us শিরোনাম",
-                            type: "text",
-                            contentPath: "whyUs.title",
-                            styleKey: "whyUsTitle",
-                          })
-                        }
-                        style={getTextCss(
-                          "whyUsTitle",
-                          isMobileSim ? 19 : globalSectionTitleSize,
-                          getElStyle("whyUsBox").color || "#F8F5EE"
-                        )}
-                        className={`font-bold mb-5 drop-shadow-sm ${highlightClass(
-                          "why-title"
-                        )}`}
-                      >
-                        {getFieldValue("whyUs.title", whyUs.title)}
-                      </h2>
+                      {ptTitle}
+                    </span>
+                  )}
+                  {ptTitle && ptDesc ? " : " : ""}
+                  {ptDesc}
+                </p>
+              </div>
 
-                      <div className="space-y-3.5">
-                        {activeWhyUsPoints.map((point: any, i: number) => {
-                          const ptTitle = getFieldValue(
-                            `whyUs.points.${i}.title`,
-                            point.title
-                          );
-                          const ptDesc = getFieldValue(
-                            `whyUs.points.${i}.description`,
-                            point.description
-                          );
+              {isEditMode && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDeletePointItem("whyUs.points", i);
+                  }}
+                  title="এই পয়েন্টটি ডিলিট করুন"
+                  className="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold shrink-0 cursor-pointer"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
 
-                          return (
-                            <div
-                              key={i}
-                              className="flex items-start justify-between gap-2 min-w-0"
-                            >
-                              <div className="flex gap-3 min-w-0 flex-1">
-                                <DynamicIcon
-                                  name="CheckSquare"
-                                  className="w-5 h-5 flex-shrink-0 mt-1"
-                                  style={{ color: accentColor }}
-                                />
-                                <p
-                                  onClick={(e) =>
-                                    handleSelect(e, {
-                                      id: `why-pt-${i}`,
-                                      label: `Why Us পয়েন্ট #${i + 1}`,
-                                      type: "text",
-                                      contentPath: `whyUs.points.${i}.title`,
-                                      styleKey: "whyUsPointText",
-                                    })
-                                  }
-                                  style={getTextCss(
-                                    "whyUsPointText",
-                                    isMobileSim ? 13 : 15,
-                                    getElStyle("whyUsBox").color || "#FFFFFF"
-                                  )}
-                                  className={`leading-relaxed font-medium flex-1 min-w-0 ${highlightClass(
-                                    `why-pt-${i}`
-                                  )}`}
-                                >
-                                  {ptTitle && (
-                                    <span
-                                      className="font-bold"
-                                      style={{ color: accentColor }}
-                                    >
-                                      {ptTitle}
-                                    </span>
-                                  )}
-                                  {ptTitle && ptDesc ? " : " : ""}
-                                  {ptDesc}
-                                </p>
-                              </div>
+      {renderExtraBoxNotes(
+        "whyUsBox",
+        getElStyle("whyUsBox").color || "#FFFFFF"
+      )}
 
-                              {isEditMode && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleDeletePointItem("whyUs.points", i);
-                                  }}
-                                  title="এই পয়েন্টটি ডিলিট করুন"
-                                  className="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold shrink-0 cursor-pointer"
-                                >
-                                  Delete
-                                </button>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
+      <div className="mt-6 flex flex-wrap gap-2.5">
+        <a
+          href={isEditMode ? undefined : "#order"}
+          onClick={(e) =>
+            handleSelect(e, {
+              id: "why-order-btn",
+              label: "Why Us অর্ডার বাটন",
+              type: "button",
+              contentPath: "orderButtonText",
+              styleKey: "whyOrderBtn",
+            })
+          }
+          style={{
+            backgroundColor: wOrderSt.backgroundColor || accentColor,
+            color: wOrderSt.color || "#FFFFFF",
+            fontSize: `${clampNum(wOrderSt.fontSize, 11, 28, 14)}px`,
+            width: wOrderSt.width ? `${wOrderW}px` : undefined,
+            height: wOrderSt.height ? `${wOrderH}px` : undefined,
+            borderRadius: `${
+              wOrderSt.borderRadius ?? Math.max(10, globalBorderRadius * 0.55)
+            }px`,
+          }}
+          className={`hover:opacity-95 px-5 py-2.5 font-bold shadow-md transform hover:-translate-y-0.5 transition-transform duration-150 inline-flex w-fit items-center justify-center gap-2 text-xs sm:text-sm max-w-full cursor-pointer relative ${highlightClass(
+            "why-order-btn"
+          )}`}
+        >
+          <DynamicIcon
+            name="ShoppingCart"
+            className="w-4 h-4 shrink-0"
+          />
+          <span>{orderBtnLabel}</span>
+          {isEditMode && (
+            <div
+              onMouseDown={(e) =>
+                handleDragResize(e, "whyOrderBtn", wOrderW, wOrderH)
+              }
+              title="টেনে বাটন বড়-ছোট করুন"
+              className="w-4 h-4 rounded bg-black/35 text-white text-[10px] flex items-center justify-center cursor-nwse-resize select-none"
+            >
+              ↘
+            </div>
+          )}
+        </a>
+        <a
+          href={
+            isEditMode
+              ? undefined
+              : `https://wa.me/${formattedWa}?text=${encodeURIComponent(
+                  "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।"
+                )}`
+          }
+          target={isEditMode ? undefined : "_blank"}
+          rel={isEditMode ? undefined : "noreferrer"}
+          onClick={(e) =>
+            handleSelect(e, {
+              id: "why-wa-btn",
+              label: "Why Us WhatsApp বাটন",
+              type: "button",
+              contentPath: "whatsappButtonText",
+              styleKey: "whyWaBtn",
+            })
+          }
+          style={{
+            backgroundColor: wWaSt.backgroundColor || "#2E8B57",
+            color: wWaSt.color || "#FFFFFF",
+            fontSize: `${clampNum(wWaSt.fontSize, 11, 28, 14)}px`,
+            width: wWaSt.width ? `${wWaW}px` : undefined,
+            height: wWaSt.height ? `${wWaH}px` : undefined,
+            borderRadius: `${
+              wWaSt.borderRadius ?? Math.max(10, globalBorderRadius * 0.55)
+            }px`,
+          }}
+          className={`hover:opacity-95 text-white px-5 py-2.5 font-bold shadow-md transform hover:-translate-y-0.5 transition-transform duration-150 inline-flex w-fit items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer max-w-full relative ${highlightClass(
+            "why-wa-btn"
+          )}`}
+        >
+          <DynamicIcon
+            name="MessageCircle"
+            className="w-4 h-4 shrink-0"
+          />
+          <span className="truncate">
+            {whatsappBtnPrefix} ({whatsappDisplay})
+          </span>
+          {isEditMode && (
+            <div
+              onMouseDown={(e) =>
+                handleDragResize(e, "whyWaBtn", wWaW, wWaH)
+              }
+              title="টেনে বাটন বড়-ছোট করুন"
+              className="w-4 h-4 rounded bg-black/35 text-white text-[10px] flex items-center justify-center cursor-nwse-resize select-none"
+            >
+              ↘
+            </div>
+          )}
+        </a>
+      </div>
 
-                      {renderExtraBoxNotes(
-                        "whyUsBox",
-                        getElStyle("whyUsBox").color || "#FFFFFF"
-                      )}
-
-                      <div className="mt-6 flex flex-wrap gap-2.5">
-                        <a
-                          href={isEditMode ? undefined : "#order"}
-                          onClick={(e) =>
-                            handleSelect(e, {
-                              id: "why-order-btn",
-                              label: "Why Us অর্ডার বাটন",
-                              type: "button",
-                              contentPath: "orderButtonText",
-                              styleKey: "whyOrderBtn",
-                            })
-                          }
-                          style={{
-                            backgroundColor:
-                              wOrderSt.backgroundColor || accentColor,
-                            color: wOrderSt.color || "#FFFFFF",
-                            fontSize: `${clampNum(
-                              wOrderSt.fontSize,
-                              11,
-                              28,
-                              14
-                            )}px`,
-                            width: wOrderSt.width ? `${wOrderW}px` : undefined,
-                            height: wOrderSt.height ? `${wOrderH}px` : undefined,
-                            borderRadius: `${
-                              wOrderSt.borderRadius ??
-                              Math.max(10, globalBorderRadius * 0.55)
-                            }px`,
-                          }}
-                          className={`hover:opacity-95 px-5 py-2.5 font-bold shadow-md transform hover:-translate-y-0.5 transition-transform duration-150 inline-flex w-fit items-center justify-center gap-2 text-xs sm:text-sm max-w-full cursor-pointer relative ${highlightClass(
-                            "why-order-btn"
-                          )}`}
-                        >
-                          <DynamicIcon
-                            name="ShoppingCart"
-                            className="w-4 h-4 shrink-0"
-                          />
-                          <span>{orderBtnLabel}</span>
-                          {isEditMode && (
-                            <div
-                              onMouseDown={(e) =>
-                                handleDragResize(
-                                  e,
-                                  "whyOrderBtn",
-                                  wOrderW,
-                                  wOrderH
-                                )
-                              }
-                              title="টেনে বাটন বড়-ছোট করুন"
-                              className="w-4 h-4 rounded bg-black/35 text-white text-[10px] flex items-center justify-center cursor-nwse-resize select-none"
-                            >
-                              ↘
-                            </div>
-                          )}
-                        </a>
-                        <a
-                          href={
-                            isEditMode
-                              ? undefined
-                              : `https://wa.me/${formattedWa}?text=${encodeURIComponent(
-                                  "আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।"
-                                )}`
-                          }
-                          target={isEditMode ? undefined : "_blank"}
-                          rel={isEditMode ? undefined : "noreferrer"}
-                          onClick={(e) =>
-                            handleSelect(e, {
-                              id: "why-wa-btn",
-                              label: "Why Us WhatsApp বাটন",
-                              type: "button",
-                              contentPath: "whatsappButtonText",
-                              styleKey: "whyWaBtn",
-                            })
-                          }
-                          style={{
-                            backgroundColor:
-                              wWaSt.backgroundColor || "#2E8B57",
-                            color: wWaSt.color || "#FFFFFF",
-                            fontSize: `${clampNum(
-                              wWaSt.fontSize,
-                              11,
-                              28,
-                              14
-                            )}px`,
-                            width: wWaSt.width ? `${wWaW}px` : undefined,
-                            height: wWaSt.height ? `${wWaH}px` : undefined,
-                            borderRadius: `${
-                              wWaSt.borderRadius ??
-                              Math.max(10, globalBorderRadius * 0.55)
-                            }px`,
-                          }}
-                          className={`hover:opacity-95 text-white px-5 py-2.5 font-bold shadow-md transform hover:-translate-y-0.5 transition-transform duration-150 inline-flex w-fit items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer max-w-full relative ${highlightClass(
-                            "why-wa-btn"
-                          )}`}
-                        >
-                          <DynamicIcon
-                            name="MessageCircle"
-                            className="w-4 h-4 shrink-0"
-                          />
-                          <span className="truncate">
-                            {whatsappBtnPrefix} ({whatsappDisplay})
-                          </span>
-                          {isEditMode && (
-                            <div
-                              onMouseDown={(e) =>
-                                handleDragResize(e, "whyWaBtn", wWaW, wWaH)
-                              }
-                              title="টেনে বাটন বড়-ছোট করুন"
-                              className="w-4 h-4 rounded bg-black/35 text-white text-[10px] flex items-center justify-center cursor-nwse-resize select-none"
-                            >
-                              ↘
-                            </div>
-                          )}
-                        </a>
-                      </div>
-
-                      {isEditMode && (
-                        <div
-                          onMouseDown={(e) =>
-                            handleDragResize(e, "whyUsBox", wbw, wbh)
-                          }
-                          title="টেনে Why Us বক্স বড়-ছোট করুন"
-                          className="absolute bottom-2.5 right-2.5 w-6 h-6 rounded-md bg-black/50 text-white text-xs flex items-center justify-center cursor-nwse-resize select-none shadow"
-                        >
-                          ↘
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
+      {isEditMode && (
+        <div
+          onMouseDown={(e) => handleDragResize(e, "whyUsBox", wbw, wbh)}
+          title="টেনে Why Us বক্স বড়-ছোট করুন"
+          className="absolute bottom-2.5 right-2.5 w-6 h-6 rounded-md bg-black/50 text-white text-xs flex items-center justify-center cursor-nwse-resize select-none shadow"
+        >
+          ↘
+        </div>
+      )}
+    </div>
+  );
+})()}
               </div>
             </div>
           </section>
