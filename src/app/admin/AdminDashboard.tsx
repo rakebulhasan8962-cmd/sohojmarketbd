@@ -220,7 +220,7 @@ function buildInitialFormData(defaultValues: any, initialWhatsapp: string) {
         : [
             {
               url: DEFAULT_PHOTO,
-              caption: "খাঁটি খেজুরের গুড় — প্রাকৃতিক স্বাদ #1",
+              caption: "Hanging Hand Soap  #1",
             },
             { url: DEFAULT_PHOTO, caption: "হাতে তৈরি ঐতিহ্যবাহী পাটালি #2" },
             { url: DEFAULT_PHOTO, caption: "শীতের সকালের ঘ্রাণ ও শুদ্ধতা #3" },
@@ -247,7 +247,7 @@ function buildInitialFormData(defaultValues: any, initialWhatsapp: string) {
         : [],
     },
     pricing: {
-      productName: base?.pricing?.productName || "খাঁটি খেজুরের গুড়",
+      productName: base?.pricing?.productName || "Hanging Hand Soap",
       productPrice: base?.pricing?.productPrice ?? 1250,
       shippingInside: base?.pricing?.shippingInside ?? 60,
       shippingOutside: base?.pricing?.shippingOutside ?? 120,
@@ -920,7 +920,7 @@ export default function AdminDashboard({
   const handleGalleryChange = (nextGallery: GalleryPhoto[]) => {
     const normalized = nextGallery.map((item, idx) => ({
       url: item.url,
-      caption: item.caption ?? `খাঁটি খেজুরের গুড় #${idx + 1}`,
+      caption: item.caption ?? `Hanging Hand Soap #${idx + 1}`,
     }));
     commitChange((prev) => ({ ...prev, gallery: normalized }));
   };
@@ -958,7 +958,7 @@ export default function AdminDashboard({
     const item: GalleryPhoto = {
       url,
       caption:
-        newPhotoCaption.trim() || `খাঁটি খেজুরের গুড় #${galleryList.length + 1}`,
+        newPhotoCaption.trim() || `Hanging Hand Soap #${galleryList.length + 1}`,
     };
     const nextList = [...galleryList];
     if (insertAtPosition === "end") {

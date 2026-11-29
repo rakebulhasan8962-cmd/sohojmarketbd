@@ -1244,10 +1244,10 @@ export default function LandingView({
             caption:
               typeof item.caption === "string" && item.caption.trim() !== ""
                 ? item.caption.trim()
-                : `খাঁটি খেজুরের গুড় #${idx + 1}`,
+                : `Hanging Hand Soap #${idx + 1}`,
           }))
       : [
-          { url: DEFAULT_PHOTO, caption: "খাঁটি খেজুরের গুড় — প্রাকৃতিক স্বাদ #1" },
+          { url: DEFAULT_PHOTO, caption: "Hanging Hand Soap — প্রাকৃতিক স্বাদ #1" },
           { url: DEFAULT_PHOTO, caption: "হাতে তৈরি ঐতিহ্যবাহী পাটালি #2" },
           { url: DEFAULT_PHOTO, caption: "শীতের সকালের ঘ্রাণ ও শুদ্ধতা #3" },
         ];
