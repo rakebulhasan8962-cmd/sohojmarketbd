@@ -1,5 +1,5 @@
 "use client";
-
+import { deleteOrder } from "@/app/actions";
 import { useState, useMemo, useEffect } from "react";
 import * as orderActions from "@/app/actions";
 
@@ -94,7 +94,28 @@ export default function OrderListAdmin({
     setStatusNotice(msg);
     setTimeout(() => setStatusNotice(null), 2200);
   }
+const [deletingId, setDeletingId] = useState<number | null>(null);
 
+async function handleDeleteOrder(orderId: number) {
+  const confirmed = window.confirm(`Order #${orderId} কি স্থায়ীভাবে মুছে ফেলতে চান?`);
+  if (!confirmed) return;
+
+  setDeletingId(orderId);
+  try {
+    const res = await deleteOrder(orderId);
+    if (res?.success) {
+      setOrders((prev: any[]) => prev.filter((order) => order.id !== orderId));
+      showNotice("অর্ডারটি মুছে ফেলা হয়েছে।");
+    } else {
+      alert("অর্ডারটি ডিলিট করা যায়নি।");
+    }
+  } catch (err) {
+    console.error("Delete order error:", err);
+    alert("ডিলিট করার সময় একটি ত্রুটি হয়েছে।");
+  } finally {
+    setDeletingId(null);
+  }
+}
   async function handleStatusChange(
     id: number | string,
     nextStatus: OrderStatusType
@@ -433,17 +454,25 @@ export default function OrderListAdmin({
                         )}
 
                         {currentStatus === "pending" && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleStatusChange(orderId, "confirmed")
-                            }
-                            disabled={loadingId === orderId}
-                            className="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
-                          >
-                            {loadingId === orderId ? "Saving..." : "Confirm"}
-                          </button>
-                        )}
+        <button
+          type="button"
+          onClick={() => handleStatusChange(orderId, "confirmed")}
+          disabled={loadingId === orderId}
+          className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-xs font-medium disabled:opacity-50"
+        >
+          {loadingId === orderId ? "Saving..." : "Confirm"}
+        </button>
+      )}
+
+      <button
+        type="button"
+        onClick={() => handleDeleteOrder(orderId)}
+        disabled={deletingId === orderId}
+        className="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-100 disabled:opacity-50"
+      >
+        {deletingId === orderId ? "Deleting..." : "Delete"}
+      </button>
+                        )
                       </div>
                     </td>
                   </tr>
