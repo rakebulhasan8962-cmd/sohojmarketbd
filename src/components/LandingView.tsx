@@ -2423,13 +2423,13 @@ export default function LandingView({
                     </div>
 <div className="mt-3 pt-3 border-t border-stone-800 space-y-2">
   <div className="text-[11px] font-bold text-stone-200">
-    কালার ভ্যারিয়েন্ট ছবি ও পিন (Green, Pink, Purple, Orange, Blue)
+    কালার ভ্যারিয়েন্ট ছবি ও পিন (Green, Pink, red, Orange, Blue)
   </div>
 
   {[
     { key: "Green", label: "💚 Green", dot: "#22c55e" },
     { key: "Pink", label: "🩷 Pink", dot: "#ec4899" },
-    { key: "Purple", label: "💜 Purple", dot: "#a855f7" },
+    { key: "red", label: "💜 red", dot: "#a855f7" },
     { key: "Orange", label: "💛 Orange", dot: "#f97316" },
     { key: "Blue", label: "💙 Blue", dot: "#3b82f6" },
   ].map((clr) => {
@@ -4895,41 +4895,52 @@ maxWidth: "100%",
                   style={{ color: ptCustomStyle.color || accentColor }}
                 />
                 <p
-                  onClick={(e) =>
-                    handleSelect(e, {
-                      id: `why-pt-${i}`,
-                      label: `Why Us পয়েন্ট #${i + 1}`,
-                      type: "text",
-                      contentPath: `whyUs.points.${i}.title`,
-                      styleKey: ptStyleKey,
-                    })
-                  }
-                  style={{
-                    ...getTextCss(
-                      ptStyleKey,
-                      isMobileSim ? 13 : 15,
-                      getElStyle("whyUsBox").color || "#FFFFFF"
-                    ),
-                    color:
-                      ptCustomStyle.color ||
-                      getElStyle("whyUsBox").color ||
-                      "#FFFFFF",
-                  }}
-                  className={`leading-relaxed font-medium flex-1 min-w-0 cursor-pointer ${highlightClass(
-                    `why-pt-${i}`
-                  )}`}
-                >
-                  {ptTitle && (
-                    <span
-                      className="font-bold"
-                      style={{ color: ptCustomStyle.color || accentColor }}
-                    >
-                      {ptTitle}
-                    </span>
-                  )}
-                  {ptTitle && ptDesc ? " : " : ""}
-                  {ptDesc}
-                </p>
+  style={{
+    ...getTextCss(
+      ptStyleKey,
+      isMobileSim ? 13 : 15,
+      getElStyle("whyUsBox").color || "#FFFFFF"
+    ),
+    color:
+      ptCustomStyle.color ||
+      getElStyle("whyUsBox").color ||
+      "#FFFFFF",
+  }}
+  className="leading-relaxed font-medium flex-1 min-w-0"
+>
+  <span
+    onClick={(e) =>
+      handleSelect(e, {
+        id: `why-pt-title-${i}`,
+        label: `Why Us পয়েন্ট #${i + 1} (শিরোনাম)`,
+        type: "text",
+        contentPath: `whyUs.points.${i}.title`,
+        styleKey: ptStyleKey,
+      })
+    }
+    style={{ color: ptCustomStyle.color || accentColor }}
+    className={`font-bold cursor-pointer ${highlightClass(
+      `why-pt-title-${i}`
+    )}`}
+  >
+    {ptTitle || "শিরোনাম লিখুন"}
+  </span>
+  {" : "}
+  <span
+    onClick={(e) =>
+      handleSelect(e, {
+        id: `why-pt-desc-${i}`,
+        label: `Why Us পয়েন্ট #${i + 1} (বিস্তারিত)`,
+        type: "text",
+        contentPath: `whyUs.points.${i}.description`,
+        styleKey: ptStyleKey,
+      })
+    }
+    className={`cursor-pointer ${highlightClass(`why-pt-desc-${i}`)}`}
+  >
+    {ptDesc || "বিস্তারিত লিখুন"}
+  </span>
+</p>
               </div>
 
               {isEditMode && (

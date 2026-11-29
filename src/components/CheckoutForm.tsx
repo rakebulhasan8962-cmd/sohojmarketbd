@@ -9,7 +9,7 @@ import { trackPixelEvent } from "@/lib/metaPixel";
 const COLOR_OPTIONS = [
   { key: "Green", name: "Green", emoji: "💚", hex: "#22c55e" },
   { key: "Pink", name: "Pink", emoji: "🩷", hex: "#ec4899" },
-  { key: "Purple", name: "Purple", emoji: "💜", hex: "#a855f7" },
+  { key: "red", name: "red", emoji: "💜", hex: "#a855f7" },
   { key: "Orange", name: "Orange", emoji: "💛", hex: "#f97316" },
   { key: "Blue", name: "Blue", emoji: "💙", hex: "#3b82f6" },
 ] as const;
@@ -89,7 +89,7 @@ export default function CheckoutForm({
   const [colorQuantities, setColorQuantities] = useState<Record<ColorKey, number>>({
     Green: 0,
     Pink: 0,
-    Purple: 0,
+    red: 0,
     Orange: 0,
     Blue: 0,
   });
@@ -265,7 +265,7 @@ export default function CheckoutForm({
     setColorQuantities({
       Green: 0,
       Pink: 0,
-      Purple: 0,
+      red: 0,
       Orange: 0,
       Blue: 0,
     });
@@ -780,7 +780,7 @@ export default function CheckoutForm({
                         </span>
                       )}
                       {order.status === "shipped" && (
-                        <span className="inline-block bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full font-bold text-xs">
+                        <span className="inline-block bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-bold text-xs">
                           🚚 Shipped / কুরিয়ারে
                         </span>
                       )}

@@ -811,27 +811,43 @@ export default function AdminDashboard({
     }));
   }, [safeOrders, graphMode]);
 
+ // লাইনের কাছাকাছি: `setByPath` ফাংশনের জায়গায়
   const setByPath = (obj: any, path: string, value: any) => {
-    const parts = path.split(".");
-    const clone = { ...obj };
-    let curr: any = clone;
+    const parts = path.split(".").filter(Boolean);
+    if (parts.length === 0) return obj;
+
+    const rootClone = Array.isArray(obj) ? [...obj] : { ...(obj || {}) };
+    let curr: any = rootClone;
 
     for (let i = 0; i < parts.length - 1; i++) {
       const key = parts[i];
       const nextKey = parts[i + 1];
-      if (Array.isArray(curr[key])) {
-        curr[key] = [...curr[key]];
+      const nextIsIndex = /^\d+$/.test(nextKey);
+
+      let nextVal = curr[key];
+      if (nextIsIndex) {
+        nextVal = Array.isArray(nextVal) ? [...nextVal] : [];
       } else {
-        curr[key] = { ...(curr[key] || {}) };
+        nextVal =
+          nextVal && typeof nextVal === "object" && !Array.isArray(nextVal)
+            ? { ...nextVal }
+            : {};
       }
-      if (!isNaN(Number(nextKey)) && !Array.isArray(curr[key])) {
-        curr[key] = Object.values(curr[key]);
-      }
+
+      curr[key] = nextVal;
       curr = curr[key];
     }
 
-    curr[parts[parts.length - 1]] = value;
-    return clone;
+    const lastKey = parts[parts.length - 1];
+    if (Array.isArray(curr) && /^\d+$/.test(lastKey)) {
+      const idx = Number(lastKey);
+      const arrCopy = [...curr];
+      arrCopy[idx] = value;
+      // উপরের রেফারেন্সে অ্যারে কপি বসানো হচ্ছে না, তাই সরাসরি নিচে সেট করা হচ্ছে
+    }
+    curr[lastKey] = value;
+
+    return rootClone;
   };
 
   const getByPath = (path: string | undefined) => {
@@ -1703,11 +1719,11 @@ export default function AdminDashboard({
                   <label className="block text-xs font-bold text-slate-300 mb-1.5">
                     {selectedElement.type === "image"
                       ? "ছবির URL / পাথ (বা পাশে Upload চাপুন)"
-                      : "লেখা পরিবর্তন করুন"}
+                      : `লেখা পরিবর্তন করুন (${selectedElement.contentPath})`}
                   </label>
                   <div className="flex gap-2">
-                    <input
-                      type="text"
+                    <textarea
+                      rows={2}
                       value={String(getByPath(selectedElement.contentPath))}
                       onChange={(e) =>
                         handleUpdateContent(
