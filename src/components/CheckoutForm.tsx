@@ -9,7 +9,7 @@ import { trackPixelEvent } from "@/lib/metaPixel";
 const COLOR_OPTIONS = [
   { key: "Green", name: "Green", emoji: "💚", hex: "#22c55e" },
   { key: "Pink", name: "Pink", emoji: "🩷", hex: "#ec4899" },
-  { key: "red", name: "red", emoji: "💜", hex: "#a855f7" },
+  { key: "red", name: "red", emoji: "❤️", hex: "#a855f7" },
   { key: "Orange", name: "Orange", emoji: "💛", hex: "#f97316" },
   { key: "Blue", name: "Blue", emoji: "💙", hex: "#3b82f6" },
 ] as const;
