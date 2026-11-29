@@ -2429,7 +2429,7 @@ export default function LandingView({
   {[
     { key: "Green", label: "💚 Green", dot: "#22c55e" },
     { key: "Pink", label: "🩷 Pink", dot: "#ec4899" },
-    { key: "red", label: "❤️ red", dot: "#a855f7" },
+    { key: "Red", label: "❤️ Red", dot: "#5c0800" },
     { key: "Orange", label: "💛 Orange", dot: "#f97316" },
     { key: "Blue", label: "💙 Blue", dot: "#3b82f6" },
   ].map((clr) => {
